@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dhefes-poker
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: STARTING_CHIPS
+        value: "10000"
+    disk:
+      name: dhefes-poker-data
+      mountPath: /app/data
+      sizeGB: 1
